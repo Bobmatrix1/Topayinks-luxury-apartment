@@ -79,7 +79,7 @@ await step('Confirmations use Liquid Glass modals, not browser popups', async ()
 await step('Submit sends form and shows result', async () => {
   await page.getByRole('button', { name: /Submit to Telegram/ }).first().click()
   await page.getByRole('button', { name: /Submit Anyway/ }).click()
-  await page.getByText(/Answers saved successfully|Sent to Telegram/).waitFor({ timeout: 25000 })
+  await page.getByText(/Answers saved successfully|Submission delivered/).waitFor({ timeout: 25000 })
   const submissionText = await page.locator('.eyebrow').first().textContent()
   if (!submissionText?.startsWith('FORM-')) throw new Error('No submission reference shown')
 })

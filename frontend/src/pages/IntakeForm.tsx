@@ -151,10 +151,10 @@ function QuestionField({
         </div>
       ) : (
         <input id={`f-${fieldKey}`}
-          type={q.type === 'DATE' ? 'date' : q.type === 'EMAIL' ? 'email' : q.type === 'URL' ? 'url' : 'text'}
-          inputMode={q.type === 'NUMBER' ? 'numeric' : undefined}
+          type={q.type === 'DATE' ? 'date' : q.type === 'EMAIL' ? 'email' : 'text'}
+          inputMode={q.type === 'URL' ? 'url' : q.type === 'NUMBER' ? 'numeric' : undefined}
           value={value} onChange={(e) => onChange(e.target.value)}
-          placeholder={q.type === 'NUMBER' ? 'Enter number…' : 'Type your answer here…'}
+          placeholder={q.type === 'URL' ? 'https://... (or paste map link / plus code)' : q.type === 'NUMBER' ? 'Enter number.' : 'Type your answer here.'}
           className="field mt-2.5 !rounded-xl" />
       )}
       <p className="mt-1.5 text-[10px] uppercase tracking-wider text-gold-600">Website use: {q.site_use}</p>
@@ -386,11 +386,11 @@ export default function IntakeForm() {
           </div>
           <p className="eyebrow mt-6">{result.submission_id}</p>
           <h1 className="mt-3 font-display text-4xl font-medium text-charcoal sm:text-5xl">
-            {result.telegram_sent ? 'Sent to Telegram.' : 'Answers saved successfully.'}
+            {result.telegram_sent ? 'Submission delivered.' : 'Answers saved successfully.'}
           </h1>
           <p className="mx-auto mt-4 max-w-lg text-sm leading-relaxed text-charcoal-muted">
             {result.telegram_sent
-              ? `Your information and ${result.telegram_files} attachment(s) were delivered to the management Telegram chat in ${result.telegram_messages} message(s).`
+              ? `Thank you. Your details and ${result.telegram_files} attachment(s) were sent to the developer.`
               : 'Your submission is saved in the admin dashboard, but Telegram delivery is not configured yet. Download a copy below and add TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID to the backend .env to enable automatic Telegram delivery.'}
           </p>
           {result.telegram_errors?.length > 0 && (

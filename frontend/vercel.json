@@ -1,5 +1,6 @@
 {
   "rewrites": [
+    { "source": "/api/(.*)", "destination": "https://topayinks-luxury-apartment.onrender.com/api/$1" },
     { "source": "/((?!api/|images/|uploads/|assets/).*)", "destination": "/index.html" }
   ],
   "headers": [
