@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /admin
+Disallow: /dashboard
+Disallow: /checkout/
+Disallow: /payment/
+
+Sitemap: https://topayinks.com/sitemap.xml
